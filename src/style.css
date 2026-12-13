@@ -1,0 +1,722 @@
+/* Hallmark · shape: app screen · genre: atmospheric · theme: custom · idea: "Check in through the painted door and light one window." · vibe: "snow falling on a quiet hotel"
+ * paper: oklch(96% .035 87) · accent: oklch(31% .052 169) · display: EB Garamond · body: Gowun Batang
+ * nav: desk objects · signature: four floors of live windows · states: loading, empty, error, full
+ * axes: dark/roman-serif/warm · posture: Committed, snowy midnight and brass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V5 · weakest: H, placed the check-in plaque at the foot of the painted steps */
+@import url('./tokens.css');
+@import url('./base.css');
+button {
+  cursor: pointer;
+  border: none;
+  color: inherit;
+  background: none;
+  padding: 0;
+  font-weight: 700;
+}
+button:active:not(:disabled) {
+  translate: 0 1px;
+}
+button:disabled {
+  background: var(--color-paper-2);
+  color: var(--color-muted);
+  cursor: not-allowed;
+}
+body {
+  background: var(--night);
+  word-break: keep-all;
+}
+.stage {
+  position: relative;
+  height: 100dvh;
+  min-height: 340px;
+  overflow: clip;
+  color: var(--snow);
+  background: var(--night);
+  --color-focus: var(--gold);
+  --text-shadow: 0 2px 4px var(--shadow);
+}
+.stage.day {
+  background: var(--ice);
+  color: var(--day-ink);
+  --text-shadow: 0 1px 3px var(--light-shadow);
+  --color-focus: var(--night);
+}
+.camera {
+  position: absolute;
+  inset: 0;
+  transition: transform 620ms cubic-bezier(0.23, 0.7, 0.22, 1);
+}
+.stage {
+  --exterior: url(/art/full.webp);
+  --apron: clamp(0px, 24dvh - 23vw, 16dvh);
+}
+.stage.day {
+  --exterior: url(/art/day.webp);
+}
+.world {
+  position: absolute;
+  left: 50%;
+  bottom: var(--apron);
+  transform: translateX(-50%);
+  width: min(121%, max(106%, 171dvh), 177.6833dvh);
+  aspect-ratio: 1672 / 941;
+  z-index: 1;
+  mask-image: linear-gradient(var(--clear), var(--night) 5%);
+}
+.painting {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.world::after,
+.camera::before,
+.camera::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.world::after {
+  background: var(--night);
+  opacity: var(--dimming);
+  z-index: 3;
+}
+.camera::before,
+.camera::after {
+  background-image: var(--exterior);
+  background-repeat: no-repeat;
+}
+/* Only extend the empty margins of sky and snow outside the fixed-ratio painting. */
+.camera::before {
+  background-size: auto 1550%;
+  background-position: center top;
+  bottom: 18%;
+}
+.camera::after {
+  background-size: auto 3500%;
+  background-position: right bottom;
+  top: 82%;
+}
+.hud,
+.snow {
+  z-index: 2;
+}
+@media (max-aspect-ratio: 1/1) {
+  .world {
+    mask-image: linear-gradient(var(--clear), var(--night) 5% 99%, var(--clear));
+  }
+}
+@media (min-aspect-ratio: 1672/941) {
+  .camera::before,
+  .camera::after {
+    inset-block: 0;
+    background-size: max(178dvh, calc((50vw - 85dvh) * 25)) 100%;
+    background-position: left center;
+  }
+  .camera::before {
+    right: 50%;
+  }
+  .camera::after {
+    left: 50%;
+    transform: scaleX(-1);
+  }
+  .world {
+    mask-image: linear-gradient(to right, var(--clear), var(--night) 2% 98%, var(--clear));
+  }
+}
+.hud {
+  position: relative;
+  max-width: min(1800px, 168dvh);
+  margin: auto;
+  height: 100%;
+  text-shadow: var(--text-shadow);
+  pointer-events: none;
+}
+.hud button {
+  pointer-events: auto;
+  text-shadow: inherit;
+}
+header,
+footer {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  position: absolute;
+  inset: var(--inset) var(--edge) auto;
+  font-weight: 700;
+}
+time {
+  display: block;
+  font: 500 3.3rem/1 var(--font-display);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.time {
+  text-align: center;
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+.census {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  padding-block: var(--space-xs);
+  white-space: nowrap;
+}
+.census b {
+  font: 500 1.7rem var(--font-display);
+  color: var(--gold);
+  font-variant-numeric: lining-nums;
+  margin-inline: var(--space-2xs);
+}
+.divider {
+  width: 1px;
+  height: 18px;
+  background: var(--gilt);
+}
+.opening {
+  text-align: center;
+  font-size: var(--text-lg);
+}
+.opening time {
+  font-size: 2.25rem;
+  margin-top: var(--space-2xs);
+}
+nav,
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+.item {
+  flex-direction: column;
+  gap: var(--space-2xs);
+  font-size: var(--text-sm);
+  min-width: 56px;
+  white-space: nowrap;
+}
+.item:hover,
+.track:hover,
+.sound:hover {
+  color: var(--gold);
+}
+.day .item:hover {
+  text-decoration: underline;
+  color: var(--night);
+}
+.object {
+  flex: none;
+  display: inline-block;
+  aspect-ratio: 1;
+  background: url(/art/objects.webp) no-repeat;
+  background-size: 300% 300%;
+}
+.item .object {
+  filter: drop-shadow(0 3px 2px var(--shadow));
+}
+.door {
+  position: absolute;
+  inset: 72% 44% 5%;
+  border-radius: 40% 40% 0 0;
+}
+.entry {
+  position: absolute;
+  bottom: 0.65%;
+  left: 50%;
+  transform: translateX(-50%);
+  min-height: 44px;
+  width: 188px;
+  text-shadow: none;
+}
+.entry svg {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: calc(50% - 14px);
+  filter: drop-shadow(0 2px 1px var(--shadow));
+  animation: hint 2.6s ease-in-out 2;
+}
+@keyframes hint {
+  50% {
+    transform: translateY(-5px);
+  }
+}
+.plaque {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-sm);
+  white-space: nowrap;
+  color: var(--snow);
+  background: var(--color-accent);
+  border: 1px solid var(--gilt);
+  border-radius: var(--radius-card);
+  box-shadow:
+    0 4px 7px var(--shadow),
+    inset 0 0 0 4px var(--color-accent),
+    inset 0 0 0 5px var(--gilt);
+  padding: var(--space-sm) var(--space-lg);
+}
+.entry .plaque {
+  font-size: 1.05rem;
+  padding: var(--space-xs) var(--space-md);
+  line-height: 1.35;
+}
+.entry .plaque::before,
+.entry .plaque::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: var(--gold);
+  transform: rotate(45deg);
+}
+.entry:hover .plaque,
+.stage:has(.door:hover) .entry .plaque {
+  background: var(--color-ink-2);
+  color: var(--gold);
+}
+.balcony {
+  position: absolute;
+  width: 5.1%;
+  height: 9.9%;
+  transform: translate(-50%, -50%);
+}
+.window {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.light,
+.balcony::before {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 860ms ease-in-out;
+}
+.light {
+  inset: 22% 13.5%;
+  background:
+    linear-gradient(var(--glaze), var(--glaze)),
+    url(/art/rooms.webp) 12% 7% / 300% 640%;
+  background-blend-mode: screen;
+  filter: brightness(1.23);
+  border-radius: 50% 50% 0 0 / 56% 56% 0 0;
+}
+.balcony::before {
+  content: '';
+  inset: 14% 11%;
+  background: var(--shine);
+  filter: blur(8px);
+}
+.lit::before {
+  opacity: 0.67;
+  transition-delay: 100ms;
+}
+.lit .light {
+  opacity: 1;
+}
+.lit:hover .light {
+  background-color: var(--shine);
+}
+.window .plaque {
+  position: absolute;
+  left: 50%;
+  top: 74%;
+  pointer-events: none;
+  animation: nameIn 820ms ease-out;
+  transform: translateX(-50%);
+  font-size: var(--text-sm);
+  padding: var(--space-2xs) var(--space-sm);
+  box-shadow: 0 2px 4px var(--shadow);
+  line-height: 1.25;
+  gap: var(--space-2xs);
+}
+@keyframes nameIn {
+  0%,
+  52% {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.mine {
+  z-index: 1;
+}
+.plaque small {
+  color: var(--gold);
+}
+.snow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: clip;
+}
+.snow i {
+  position: absolute;
+  top: -6px;
+  background: var(--snow);
+  opacity: 0.64;
+  border-radius: 50%;
+  aspect-ratio: 1;
+  animation: snow linear infinite;
+}
+@keyframes snow {
+  to {
+    transform: translate(-6dvh, 104dvh);
+  }
+}
+footer {
+  top: auto;
+  bottom: 0.5%;
+  gap: var(--space-lg);
+  align-items: center;
+  font-size: var(--text-sm);
+}
+.radio,
+.track,
+.sound {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.track {
+  text-align: left;
+}
+.track small {
+  display: block;
+  font-size: var(--text-sm);
+}
+.sound {
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+}
+.disc {
+  width: clamp(40px, 5dvh, 52px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, var(--gold) 4%, var(--wine) 5% 28%, var(--clear) 29%),
+    conic-gradient(var(--shadow), var(--clear), var(--shadow), var(--clear), var(--shadow)),
+    repeating-radial-gradient(var(--night) 1px 2px, var(--color-muted) 3px);
+  box-shadow: 0 2px 5px var(--shadow);
+  animation: spin 6s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+.paused {
+  animation-play-state: paused;
+}
+.departure {
+  margin-left: auto;
+}
+footer .item {
+  flex-direction: row;
+  gap: var(--space-xs);
+}
+footer .item .object {
+  max-width: 42px;
+}
+@media (max-width: 60rem) {
+  nav {
+    gap: var(--space-xs);
+  }
+  .census {
+    font-size: var(--text-sm);
+    gap: var(--space-sm);
+  }
+  time {
+    font-size: 2.6rem;
+  }
+}
+@media (max-width: 40rem) and (orientation: portrait) {
+  .census {
+    top: clamp(76px, 13dvh, 150px);
+    font-size: var(--text-md);
+  }
+  .census b {
+    font-size: var(--text-xl);
+  }
+  .time {
+    font-size: var(--text-xs);
+  }
+  .item {
+    min-width: 44px;
+    font-size: var(--text-xs);
+  }
+  .item .object {
+    max-width: 38px;
+  }
+  .window .plaque {
+    font-size: var(--text-xs);
+    padding: var(--space-3xs) var(--space-2xs);
+    max-width: 90px;
+    overflow: clip;
+  }
+
+  .staying time {
+    font-size: 2rem;
+  }
+  footer {
+    flex-wrap: wrap;
+    gap: 0;
+    font-size: var(--text-xs);
+  }
+  footer .item {
+    flex-direction: column;
+    gap: 0;
+  }
+  .departure {
+    order: 1;
+    width: 100%;
+    margin-top: var(--space-xs);
+  }
+  .radio {
+    gap: var(--space-2xs);
+  }
+  .disc {
+    width: 40px;
+  }
+}
+@media (max-height: 36rem) and (orientation: landscape) {
+  header {
+    top: var(--space-xs);
+  }
+  .item .object {
+    max-width: 32px;
+  }
+  .time,
+  .item {
+    font-size: var(--text-xs);
+  }
+  time {
+    font-size: 1.8rem;
+  }
+  .staying .census {
+    position: static;
+    transform: none;
+    flex-direction: column;
+    gap: 0;
+    padding: 0;
+  }
+  .census b {
+    font-size: var(--text-md);
+  }
+  .staying .divider,
+  .entry svg {
+    display: none;
+  }
+  .entry {
+    bottom: 1%;
+    min-height: 40px;
+  }
+  .entry .plaque {
+    font-size: var(--text-md);
+    padding: var(--space-xs) var(--space-md);
+  }
+  footer {
+    bottom: var(--space-xs);
+  }
+}
+@media (max-width: 22rem) {
+  .census {
+    font-size: var(--text-sm);
+    gap: var(--space-xs);
+  }
+  nav {
+    gap: var(--space-2xs);
+  }
+}
+.offline {
+  position: fixed;
+  bottom: var(--space-lg);
+  left: var(--space-lg);
+  background: var(--color-paper);
+  padding: var(--space-sm);
+  z-index: 3;
+}
+.staying footer {
+  color: var(--night);
+  text-shadow: 0 1px 2px var(--light-shadow);
+}
+.staying footer button:hover {
+  color: var(--wine);
+}
+@media (max-aspect-ratio: 1/1) {
+  .entry {
+    bottom: max(1%, calc(var(--apron) - 70px));
+  }
+  .staying footer {
+    bottom: var(--inset);
+  }
+}
+@media (min-width: 40.01rem) and (max-width: 65rem) {
+  .staying .census {
+    top: min(68px, 6dvh);
+  }
+  .staying nav {
+    gap: var(--space-xs);
+  }
+  .staying .time time {
+    font-size: 2.2rem;
+  }
+}
+@media (max-width: 40rem) and (orientation: portrait) {
+  .window .plaque {
+    top: 71%;
+  }
+  .staying .census {
+    top: clamp(68px, 11.5dvh, 126px);
+  }
+  .staying footer {
+    bottom: max(3%, env(safe-area-inset-bottom));
+  }
+}
+@media (max-height: 42rem) and (orientation: landscape) {
+  .staying .census {
+    top: 0;
+  }
+  .staying .item .object {
+    max-width: 30px;
+  }
+  .staying .item {
+    font-size: var(--text-xs);
+    min-width: 40px;
+  }
+  .staying header {
+    top: var(--space-xs);
+  }
+  .staying footer {
+    bottom: 1%;
+  }
+  .disc {
+    width: 32px;
+  }
+  .track,
+  .track small {
+    font-size: var(--text-xs);
+  }
+  .radio,
+  .track {
+    gap: var(--space-2xs);
+  }
+}
+@media (min-width: 40.01rem) and (max-height: 56rem) and (min-height: 36.01rem) {
+  header {
+    top: var(--space-md);
+  }
+  .time time {
+    font-size: 2.65rem;
+  }
+  .opening {
+    font-size: var(--text-md);
+  }
+  .opening time {
+    font-size: 1.9rem;
+  }
+  .staying nav {
+    gap: var(--space-xs);
+  }
+  .staying .item .object {
+    max-width: 38px;
+  }
+}
+@media (min-width: 40.01rem) and (max-width: 65rem) and (orientation: landscape) {
+  .staying .census {
+    position: static;
+    transform: none;
+    flex-direction: column;
+    gap: 0;
+    padding: 0;
+  }
+  .staying .divider {
+    display: none;
+  }
+  .staying .census b {
+    font-size: var(--text-md);
+  }
+}
+@media (max-height: 36rem) and (orientation: landscape) {
+  .opening,
+  .opening time {
+    font-size: var(--text-md);
+  }
+  .day .census {
+    padding: 0;
+  }
+}
+
+/* Keep the clock above the painted moon and the tower pennants. */
+@media (orientation: landscape) {
+  header {
+    top: min(var(--space-lg), 2dvh);
+  }
+  .time {
+    display: grid;
+    grid-template-rows: repeat(2, auto);
+    align-items: center;
+    text-align: left;
+    column-gap: var(--space-sm);
+  }
+  .time time {
+    grid-column: 1;
+    grid-row: 1 / -1;
+  }
+  .time div:only-of-type {
+    grid-row: 1 / -1;
+  }
+}
+@media (orientation: landscape) and (max-height: 42rem) {
+  .hud {
+    max-width: none;
+  }
+  .time {
+    column-gap: var(--space-xs);
+    line-height: 1.25;
+  }
+  .staying footer {
+    background: linear-gradient(to top, var(--light-shadow), var(--clear));
+    inset-inline: 0;
+    padding-inline: var(--edge);
+    bottom: 0;
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  /* Reuse the painting's own moon (or morning sun) above the cropped wings. */
+  .sky {
+    position: absolute;
+    left: 16%;
+    top: calc((100% - var(--apron) - 68vw) * 0.7);
+    width: 112px;
+    height: 112px;
+    transform: translate(-50%, -50%);
+    background: var(--exterior) -69px -64px / 1672px 941px;
+    mask-image: radial-gradient(closest-side, var(--night) 54%, var(--clear));
+  }
+  .trail {
+    position: absolute;
+    z-index: 1;
+    pointer-events: none;
+    width: 23%;
+    height: var(--apron);
+    bottom: 0;
+    left: 5%;
+    stroke: var(--night);
+    opacity: 0.46;
+  }
+  .staying .trail {
+    opacity: 0.16;
+  }
+}
+@media (min-aspect-ratio: 1/1) {
+  .trail,
+  .sky {
+    display: none;
+  }
+}

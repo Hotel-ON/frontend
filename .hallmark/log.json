@@ -1,0 +1,81 @@
+[
+ {
+  "scope": "app",
+  "shape": "app screen",
+  "theme": "custom",
+  "idea": "Check in through the painted entrance and light a room",
+  "axes": "dark/roman-serif/warm",
+  "hero": "terracotta wings and ivory central pavilion on midnight blue",
+  "nav": "illustrated hotel desk objects",
+  "footer": "record at left and postcard at right",
+  "imagery": "gouache hotel by day and night, matching engraving and user room art",
+  "photos": [],
+  "entry": "door and red carpet",
+  "fingerprint": "four rows of eleven arched balconies, in bays of four, three and four",
+  "sections": [
+   "exterior",
+   "room",
+   "guestbook",
+   "receipt"
+  ],
+  "signature": "one warm window per guest",
+  "waived": [],
+  "prompt": "Preserve the silhouette and gilded sign, separate warm walls and dark roof from the snowy sky.",
+  "date": "2026-12-13",
+  "mode": "build"
+ },
+ {
+  "scope": "app",
+  "shape": "app screen",
+  "theme": "custom",
+  "idea": "Open a painted window, sign the hotel ledger",
+  "axes": "dark/roman-serif/warm",
+  "hero": "proportional butter and sage hotel",
+  "nav": "illustrated hotel services",
+  "footer": "record player and letter",
+  "imagery": "custom hotel gouache and leather guestbook with user room art",
+  "photos": [],
+  "entry": "door and red carpet",
+  "fingerprint": "four rows of ten framed windows; camera tracks the clicked room",
+  "sections": [
+   "exterior",
+   "room",
+   "guestbook",
+   "key",
+   "receipt"
+  ],
+  "signature": "gathered curtains, check-in light and turning guestbook pages",
+  "waived": [],
+  "prompt": "Repaint facade in multiple colors, preserve aspect, animate guest rooms, paginate guestbook",
+  "date": "2026-12-13",
+  "mode": "build"
+ },
+ {
+  "scope": "app",
+  "shape": "app screen",
+  "theme": "custom",
+  "idea": "Check in through the painted entrance and light a room",
+  "axes": "dark/roman-serif/warm",
+  "hero": "storybook hotel",
+  "nav": "illustrated hotel desk objects",
+  "footer": "record player and postcard",
+  "imagery": "user room illustration and custom gouache paintings",
+  "photos": [],
+  "entry": "painted front door",
+  "fingerprint": "four rows with illuminated balconies on a single stage",
+  "sections": [
+   "hotel",
+   "check-in",
+   "room",
+   "book",
+   "alarm",
+   "membership",
+   "receipt"
+  ],
+  "signature": "forty guest windows and one real light per stay",
+  "waived": [],
+  "prompt": "Hotel ON, hand painted night and day with a larger tree-free hotel",
+  "date": "2026-12-13",
+  "mode": "build"
+ }
+]

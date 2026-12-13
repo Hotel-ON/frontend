@@ -1,0 +1,457 @@
+/* Hallmark · shape: app screen · genre: atmospheric · theme: custom · signature: hotel stationery · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V4 · weakest: H, grouped wing availability and purpose on a single sheet */
+dialog {
+  width: min(428px, 94%);
+  max-width: none;
+  max-height: 94dvh;
+  margin: auto;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--color-ink);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+dialog::backdrop {
+  background: var(--film);
+}
+dialog[open] {
+  animation: pageIn var(--dur-short) var(--ease-out);
+}
+@keyframes pageIn {
+  from {
+    transform: translateY(6px);
+    opacity: 0.2;
+  }
+}
+dialog.in {
+  width: min(548px, 94%);
+}
+.paper {
+  position: relative;
+  background: var(--color-paper);
+  padding: var(--space-xl);
+  text-align: center;
+  box-shadow:
+    inset 0 0 0 7px var(--color-paper),
+    inset 0 0 0 8px var(--color-rule),
+    inset 0 0 0 10px var(--color-paper),
+    inset 0 0 0 11px var(--color-faint);
+  border-radius: var(--radius-card);
+}
+.paper[aria-busy='true'] {
+  cursor: wait;
+}
+.paper[aria-busy='true'] button {
+  pointer-events: none;
+}
+.paper :is(button, a, input, textarea):focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+.paper h2 {
+  font-size: var(--text-display);
+  line-height: 1.4;
+  margin-block: var(--space-xs) var(--space-lg);
+  font-weight: 700;
+}
+.login h2 {
+  font-size: var(--text-xl);
+}
+.paper p {
+  margin-block: var(--space-md);
+  overflow-wrap: anywhere;
+}
+.paper small {
+  font-size: var(--text-sm);
+}
+.icon {
+  width: 40px;
+  height: 40px;
+  display: inline-grid;
+  place-items: center;
+  z-index: 2;
+}
+.icon svg,
+.paper button svg,
+.paper a svg {
+  width: 19px;
+  height: 19px;
+  stroke-width: 1.6;
+}
+.icon:hover,
+.listButton:hover,
+.survey button:hover {
+  color: var(--wine);
+}
+.back,
+.close {
+  position: absolute;
+  top: 14px;
+  color: var(--color-ink-2);
+}
+.close {
+  right: 14px;
+}
+.back {
+  left: 14px;
+}
+.primary,
+.secondary,
+.shortcuts button,
+.wings button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 46px;
+  text-decoration: none;
+  gap: var(--space-xs);
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-card);
+  font-weight: 700;
+  border: 1px solid var(--color-rule);
+  transition: background-color var(--dur-micro);
+}
+.primary {
+  background: var(--color-accent);
+  color: var(--snow);
+  border-color: var(--color-accent);
+}
+.primary:hover,
+.wings button[aria-pressed='true'],
+.purposes button[aria-pressed='true'] {
+  background: var(--color-ink-2);
+  color: var(--color-paper);
+}
+.secondary:hover,
+.shortcuts button:hover,
+.wings button:hover,
+.purposes button:hover {
+  background: var(--color-paper-2);
+  color: var(--color-ink);
+}
+.paper button:disabled {
+  background: var(--color-paper-2);
+  color: var(--color-muted);
+  border-color: var(--color-faint);
+  cursor: not-allowed;
+  text-decoration: none;
+}
+.actions,
+.shortcuts {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  justify-content: center;
+  margin-top: var(--space-lg);
+}
+.actions > * {
+  white-space: nowrap;
+}
+input:not([type='checkbox']),
+textarea {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  font-size: var(--text-md);
+  color: var(--color-ink);
+  padding: var(--space-sm);
+  background: var(--color-paper-3);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-card);
+  margin-top: var(--space-xs);
+}
+input::placeholder,
+textarea::placeholder {
+  color: var(--color-muted);
+}
+input[type='checkbox'] {
+  accent-color: var(--color-accent);
+  width: 18px;
+  height: 18px;
+  vertical-align: middle;
+}
+textarea {
+  min-height: 86px;
+  resize: vertical;
+}
+.hint,
+.warn,
+.signature {
+  min-height: 1.5em;
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+}
+.warn {
+  color: var(--wine);
+}
+.field,
+fieldset {
+  display: block;
+  text-align: left;
+  font-weight: 700;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  min-width: 0;
+}
+fieldset {
+  margin-bottom: var(--space-lg);
+}
+legend {
+  padding: 0;
+  margin-bottom: var(--space-xs);
+}
+.wings,
+.purposes {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-xs);
+}
+.wings button {
+  flex-direction: column;
+  gap: 0;
+  padding: var(--space-xs) 0;
+}
+.wings small {
+  font-size: var(--text-xs);
+}
+.purposes {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.purposes button {
+  font-size: var(--text-sm);
+  padding: var(--space-2xs) var(--space-2xs) var(--space-xs);
+  border: 1px solid var(--color-faint);
+  border-radius: var(--radius-card);
+}
+.roomArt {
+  width: 100%;
+  aspect-ratio: 1;
+  background: url(/art/rooms.webp) no-repeat;
+  background-size: 200%;
+}
+.purposes .roomArt {
+  margin-bottom: var(--space-2xs);
+}
+.room {
+  width: min(580px, 94%, 88dvh);
+}
+dialog.room[open] {
+  animation: approach 610ms cubic-bezier(0.22, 0.65, 0.22, 1);
+}
+dialog.room[open]::backdrop {
+  animation: shade 570ms ease-out;
+}
+@keyframes approach {
+  from {
+    transform: translate(var(--from-x, 0px), var(--from-y, 0px)) scale(0.08);
+    opacity: 0.08;
+  }
+  38% {
+    opacity: 0.75;
+  }
+  to {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+}
+@keyframes shade {
+  from {
+    background: var(--clear);
+  }
+  to {
+    background: var(--film);
+  }
+}
+.room .paper {
+  padding: 0;
+  box-shadow: none;
+  background: var(--night);
+  color: var(--snow);
+}
+.room .plaque {
+  position: absolute;
+  bottom: 8%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: var(--space-xs) var(--space-lg);
+  font-size: var(--text-lg);
+}
+.room .close {
+  color: var(--snow);
+  background: var(--shade);
+  border-radius: 50%;
+}
+.report {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  background: var(--shade);
+  padding: var(--space-xs);
+  font-size: var(--text-xs);
+}
+.history h2,
+.settings h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+:is(.history, .settings) h2::before,
+:is(.history, .settings) h2::after {
+  content: '';
+  height: 4px;
+  border-block: 1px solid var(--color-rule);
+  flex: 1;
+}
+.alarm input[type='time'] {
+  font: 500 2.4rem var(--font-display);
+  font-variant-numeric: lining-nums;
+  text-align: center;
+}
+.alarm time,
+.ring time {
+  margin-bottom: var(--space-lg);
+}
+.shortcuts {
+  margin-top: var(--space-sm);
+  gap: var(--space-xs);
+}
+.shortcuts button {
+  font-size: var(--text-sm);
+  padding-inline: var(--space-2xs);
+  min-height: 38px;
+}
+.membership {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  align-items: flex-start;
+  background: var(--color-accent);
+  color: var(--snow);
+  border-radius: 12px;
+  text-align: left;
+  padding: var(--space-lg);
+  outline: 1px solid var(--gilt);
+  outline-offset: -8px;
+  margin-bottom: var(--space-lg);
+}
+.membership strong {
+  color: var(--gold);
+  font: 500 2.2rem var(--font-display);
+  margin-bottom: var(--space-sm);
+}
+.membership .object {
+  position: absolute;
+  bottom: 20px;
+  right: 18px;
+}
+.membership b {
+  color: var(--gold);
+}
+.membership > span {
+  font-size: var(--text-sm);
+}
+.listButton {
+  display: flex;
+  width: 100%;
+  min-height: 54px;
+  gap: var(--space-xs);
+  align-items: center;
+  text-align: left;
+  border-top: 1px solid var(--color-faint);
+  padding-block: var(--space-sm);
+}
+.listButton > *:first-child {
+  margin-left: auto;
+}
+.listButton small {
+  color: var(--color-muted);
+}
+.letter {
+  line-height: 1.9;
+  text-align: left;
+}
+.signature {
+  text-align: right;
+}
+:is(.music, .mail) .listButton span {
+  margin: 0 auto 0 0;
+}
+.listButton span small {
+  display: block;
+}
+.receipt .paper {
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--snow);
+}
+.ticket {
+  width: 100%;
+}
+.receipt .actions {
+  margin-top: var(--space-sm);
+}
+.receipt .secondary,
+.survey {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+.survey {
+  padding: var(--space-xs);
+  font-size: var(--text-sm);
+  margin-top: var(--space-sm);
+  border-radius: var(--radius-card);
+}
+.survey button {
+  min-height: 38px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  margin-left: var(--space-md);
+}
+@media (max-width: 40rem) {
+  .paper {
+    padding: var(--space-xl) var(--space-lg) var(--space-lg);
+  }
+  .paper h2 {
+    font-size: var(--text-xl);
+    margin-bottom: var(--space-md);
+  }
+  .in .paper {
+    padding-inline: var(--space-md);
+  }
+  .purposes,
+  .wings,
+  .actions {
+    gap: var(--space-2xs);
+  }
+  .purposes button {
+    font-size: var(--text-xs);
+    padding: var(--space-3xs) var(--space-3xs) var(--space-xs);
+  }
+  .purposes button:last-child {
+    word-break: normal;
+  }
+
+  .actions > * {
+    padding: var(--space-xs);
+    font-size: var(--text-sm);
+  }
+  .membership .object {
+    width: 55px !important;
+  }
+  .receipt .icon {
+    top: 4px;
+  }
+  .room .plaque {
+    bottom: 10%;
+    font-size: var(--text-md);
+  }
+}

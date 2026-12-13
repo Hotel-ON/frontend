@@ -1,0 +1,318 @@
+/* Hallmark · shape: app screen · genre: atmospheric · theme: custom · signature: bound guestbook · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V4 · weakest: H, keep pagination separate from the writing page */
+dialog.book {
+  width: min(960px, 97%, 138dvh);
+  max-height: 98dvh;
+  overflow: visible;
+}
+.book .paper {
+  padding: 0;
+  box-shadow: none;
+  background: none;
+}
+.book .close {
+  top: 5%;
+  right: 4%;
+  background: var(--color-ink-2);
+  color: var(--snow);
+  border-radius: 50%;
+  box-shadow: 0 2px 4px var(--shadow);
+}
+.book .close:hover {
+  color: var(--gold);
+}
+.spread {
+  position: relative;
+  aspect-ratio: 3/2;
+  background: url(/art/ledger.webp) center / 100% 100% no-repeat;
+  filter: drop-shadow(0 16px 20px var(--shadow));
+}
+.leaf {
+  position: absolute;
+  top: 15%;
+  bottom: 15%;
+  width: 33.5%;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  text-align: left;
+}
+.leftPage {
+  left: 11.6%;
+}
+.rightPage {
+  right: 11.6%;
+}
+.leaf h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin: 0 0 var(--space-md);
+  color: var(--color-accent);
+  font-size: var(--text-xl);
+  text-align: center;
+}
+.leaf h2::before,
+.leaf h2::after {
+  content: '';
+  height: 1px;
+  background: var(--color-rule);
+  flex: 1;
+}
+.notes,
+.rightPage form,
+.dedication {
+  min-height: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.notes {
+  flex: 1;
+  animation: leafTurn 360ms var(--ease-out);
+  transform-origin: right;
+}
+@keyframes leafTurn {
+  from {
+    opacity: 0.2;
+    transform: perspective(750px) rotateY(23deg);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(750px) rotateY(0);
+  }
+}
+.blank,
+.dedication {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+}
+.blank img {
+  width: 81%;
+  max-height: 70%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  mask-image: linear-gradient(to right, var(--clear), var(--night) 13% 87%, var(--clear));
+}
+.blank p {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+.dedication p {
+  line-height: 2;
+}
+.byline {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: var(--text-sm);
+}
+.byline small {
+  margin-left: auto;
+  color: var(--color-muted);
+  font-size: var(--text-xs);
+  white-space: nowrap;
+}
+.byline .icon {
+  color: var(--color-muted);
+  width: 32px;
+  height: 36px;
+}
+.byline .icon svg {
+  width: 15px;
+}
+.byline .icon:hover {
+  color: var(--wine);
+}
+.notes article {
+  padding-block: var(--space-xs) var(--space-md);
+  border-bottom: 1px dashed var(--color-faint);
+}
+.notes article p {
+  margin: 0;
+  line-height: 1.9;
+  white-space: pre-line;
+  word-break: normal;
+}
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2xs);
+  margin-top: var(--space-xs);
+}
+.pager button {
+  width: 34px;
+  height: 36px;
+  font: 500 var(--text-lg) var(--font-display);
+  font-variant-numeric: lining-nums;
+}
+.pager button:disabled {
+  background: none;
+  color: var(--color-rule);
+  cursor: not-allowed;
+}
+.pager [aria-current],
+.pager button:hover:not(:disabled) {
+  color: var(--wine);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.rightPage form {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.rightPage textarea {
+  flex: 1;
+  min-height: 84px;
+  padding: 0;
+  resize: none;
+  line-height: 2.1rem;
+  border: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--clear) 0 calc(2.1rem - 1px),
+    var(--color-faint) calc(2.1rem - 1px) 2.1rem
+  );
+}
+.book textarea:focus-visible {
+  outline-offset: -2px;
+}
+.rightPage .byline {
+  margin-block: var(--space-sm);
+}
+.rightPage label {
+  cursor: pointer;
+}
+.rightPage .warn {
+  margin: 0 0 var(--space-xs);
+}
+.book .paper > p.warn {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--color-paper);
+  padding: var(--space-xs);
+  margin: 0;
+}
+.flip {
+  display: none;
+}
+@media (max-width: 48rem), (max-height: 35rem) {
+  dialog.book {
+    width: min(96%, 400px, 65dvh);
+    overflow: auto;
+  }
+  .book .paper {
+    padding: 0;
+  }
+  .spread {
+    aspect-ratio: 3/4;
+    background-size: 200% 100%;
+    background-position: left;
+  }
+  .spread.writing {
+    background-position: right;
+  }
+  .leaf {
+    width: 68%;
+    top: 15%;
+    bottom: 14%;
+  }
+  .leftPage {
+    left: 23%;
+  }
+  .rightPage {
+    right: 23%;
+  }
+  .spread:not(.writing) .rightPage,
+  .spread.writing .leftPage {
+    display: none;
+  }
+  .book .close {
+    top: 3%;
+    right: 4%;
+    width: 36px;
+    height: 36px;
+  }
+  .leaf h2 {
+    font-size: var(--text-lg);
+    margin-bottom: var(--space-xs);
+    gap: var(--space-xs);
+  }
+  .flip {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-xs);
+    color: var(--snow);
+    min-height: 44px;
+    margin: auto;
+    text-shadow: 0 1px 2px var(--shadow);
+  }
+  .flip:hover {
+    color: var(--gold);
+  }
+  .flip svg {
+    width: 18px;
+    height: 18px;
+  }
+  .paper .flip:focus-visible {
+    outline-color: var(--gold);
+  }
+  .leaf .primary {
+    min-height: 40px;
+  }
+  .byline {
+    gap: var(--space-2xs);
+  }
+  .byline strong {
+    overflow-wrap: anywhere;
+  }
+  .notes article p {
+    font-size: var(--text-sm);
+  }
+  .pager button {
+    width: 30px;
+  }
+  .dedication {
+    display: block;
+    font-size: var(--text-sm);
+  }
+  .book .paper > p.warn {
+    top: auto;
+    bottom: 0;
+    width: 100%;
+  }
+}
+@media (max-height: 35rem) and (orientation: landscape) {
+  dialog.book {
+    width: min(96%, 748px);
+    max-height: 96dvh;
+  }
+  .spread {
+    aspect-ratio: 3/2;
+    background-size: 100% 100%;
+  }
+  .leaf {
+    width: 33.5%;
+  }
+  .leftPage {
+    left: 11.6%;
+  }
+  .rightPage {
+    right: 11.6%;
+  }
+  .spread:not(.writing) .rightPage,
+  .spread.writing .leftPage {
+    display: flex;
+  }
+  .flip {
+    display: none;
+  }
+}
